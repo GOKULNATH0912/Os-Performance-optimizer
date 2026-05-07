@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Performance Optimizer</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">OS Monitor</span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" href="#">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" href="#">
+        <span class="nav-icon">💻</span>
+        <span>Devices</span>
+      </a>
+      <a class="nav-item" href="#">
+        <span class="nav-icon">📈</span>
+        <span>Analytics</span>
+      </a>
+      <a class="nav-item" href="#">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <label class="theme-toggle">
+        <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+        <span class="toggle-label">Light Mode</span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Performance Dashboard</h1>
+        <span class="live-badge">● LIVE</span>
+      </div>
+      <div class="topbar-right">
+        <div class="device-selector">
+          <span class="selector-icon">💻</span>
+          <select id="deviceSelect" onchange="loadGraph()"></select>
+        </div>
+        <div class="last-updated" id="lastUpdated">Updating...</div>
+      </div>
+    </header>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p>Fetching metrics...</p>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner" id="errorBanner" style="display:none">
+      ⚠️ Unable to fetch data. Retrying...
+    </div>
+
+    <!-- Metric Cards -->
+    <section class="cards">
+
+      <div class="card metric-card" id="cpuCard">
+        <div class="card-header">
+          <div class="card-icon cpu-icon">🔥</div>
+          <div class="card-info">
+            <span class="card-label">CPU Usage</span>
+            <span class="card-value" id="cpuValue">--%</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill cpu-fill" id="cpuBar" style="width:0%"></div>
+        </div>
+        <div class="card-footer">
+          <span class="status-badge" id="cpuStatus">--</span>
+        </div>
+      </div>
+
+      <div class="card metric-card" id="memCard">
+        <div class="card-header">
+          <div class="card-icon mem-icon">🧠</div>
+          <div class="card-info">
+            <span class="card-label">Memory Usage</span>
+            <span class="card-value" id="memValue">--%</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill mem-fill" id="memBar" style="width:0%"></div>
+        </div>
+        <div class="card-footer">
+          <span class="status-badge" id="memStatus">--</span>
+        </div>
+      </div>
+
+      <div class="card metric-card" id="procCard">
+        <div class="card-header">
+          <div class="card-icon proc-icon">⚙️</div>
+          <div class="card-info">
+            <span class="card-label">Processes</span>
+            <span class="card-value" id="procValue">--</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill proc-fill" id="procBar" style="width:0%"></div>
+        </div>
+        <div class="card-footer">
+          <span class="status-badge" id="procStatus">--</span>
+        </div>
+      </div>
+
+      <div class="card metric-card prediction-card">
+        <div class="card-header">
+          <div class="card-icon pred-icon">🤖</div>
+          <div class="card-info">
+            <span class="card-label">ML Prediction</span>
+            <span class="card-value pred-value" id="predValue">--</span>
+          </div>
+        </div>
+        <div class="card-footer suggestion" id="suggestionText">--</div>
+      </div>
+
+    </section>
+
+    <!-- Charts -->
+    <section class="charts">
+
+      <div class="card chart-card">
+        <div class="chart-title">
+          <span>CPU Usage Over Time</span>
+          <span class="chart-badge cpu-badge">%</span>
+        </div>
+        <canvas id="cpuGraph"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-title">
+          <span>Memory Usage Over Time</span>
+          <span class="chart-badge mem-badge">%</span>
+        </div>
+        <canvas id="memoryGraph"></canvas>
+      </div>
+
+    </section>
+
+    <section class="charts">
+      <div class="card chart-card full-width">
+        <div class="chart-title">
+          <span>Process Count Over Time</span>
+          <span class="chart-badge proc-badge">#</span>
+        </div>
+        <canvas id="processGraph"></canvas>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

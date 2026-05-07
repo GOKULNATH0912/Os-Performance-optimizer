@@ -1,0 +1,6 @@
+flask
+mysql-connector-python
+psutil
+joblib
+scikit-learn
+requests
